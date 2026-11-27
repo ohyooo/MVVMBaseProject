@@ -12,6 +12,23 @@ Advantages:
 - Use few libs, save time for gradle syncing
 - No dagger or any other DI lib
 
+## Build
+
+Use JDK 21 and install Android SDK Platform 37.0 and Android SDK Build-Tools 36.0.0
+in Android Studio's SDK Manager. For a command-line setup, set `ANDROID_HOME`
+to the SDK directory and use:
+
+```sh
+sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
+./gradlew :app:assembleDebug
+```
+
+To run the same checks and release build as CI:
+
+```sh
+./gradlew lint test assembleRelease bundleRelease --stacktrace
+```
+
 ## Module
 
 ```cmd
