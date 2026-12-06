@@ -11,7 +11,7 @@ abstract class MVVMBaseViewModel : ViewModel(), MVVMLifecycle {
     val toastLiveData = SingleLiveEvent<String>()
 
     fun showToast(msg: String?) {
-        toastLiveData.postValue(msg)
+        toastLiveData.postValue(msg ?: return)
     }
 
     /**
