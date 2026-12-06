@@ -18,7 +18,8 @@ android {
             isMinifyEnabled = false
         }
         release {
-            isMinifyEnabled = true
+            // Let the consuming application shrink the complete dependency graph.
+            isMinifyEnabled = false
         }
     }
     compileOptions {
